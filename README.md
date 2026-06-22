@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Aegis-Router: Enterprise AI Gateway & Semantic Cache
 
 Aegis-Router is an advanced AI gateway and semantic caching layer built with FastAPI. It intercepts incoming AI prompts, checks for semantically similar previously cached responses, intelligently routes queries to either a local AI model (Ollama) or a cloud AI model (OpenAI), and returns the generated response. It also features a beautiful real-time dashboard to monitor metrics, cache hit rates, and system health.
@@ -83,3 +84,7 @@ To shut down the Docker containers, run:
 ```bash
 docker compose down
 ```
+=======
+# Aegis-Router-Enterprise-AI-Gateway-Semantic-Cache
+Enterprise AI Gateway that intelligently routes queries between local and cloud LLMs using semantic routing and caching. Built with FastAPI, Redis, OpenAI, Ollama, Docker, and Sentence Transformers to optimize latency, cost, and response quality.
+>>>>>>> ef8e73f0b7fef9bf0c93db7fb97906d8de35587d
