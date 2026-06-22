@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: aegis-router-web
+    ports:
+      - "8000:8000"
+    environment:
+      # Connect to the Redis container using its service name
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      
+      # Connect to Ollama running on the Windows host machine
+      # host.docker.internal resolves to the host's IP from within the container
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      
+      # You can override other settings here or read them from a .env file
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    # The extra_hosts allows host.docker.internal to work correctly across different docker desktop configurations
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  redis:
+    image: redis:alpine
+    container_name: aegis-router-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:

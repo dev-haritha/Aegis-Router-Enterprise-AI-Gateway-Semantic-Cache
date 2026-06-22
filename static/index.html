@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aegis-Router — Enterprise AI Gateway Router & Semantic Caching Dashboard.">
+    <title>Aegis-Router — AI Gateway Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ── Left Sidebar ────────────────────────────────────────── -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="shield-icon">🛡️</span>
+                    <div class="logo-text">
+                        <h1>Aegis-Router</h1>
+                        <p>Enterprise AI Gateway</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📊</span> Overview
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚡</span> Caching Rules
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span> Configuration
+                </a>
+            </nav>
+
+            <div class="sidebar-footer" id="health-section">
+                <h3 class="sidebar-subtitle">System Health</h3>
+                <div class="health-list">
+                    <div class="health-item" id="health-redis">
+                        <div class="health-indicator offline"></div>
+                        <div class="health-info">
+                            <span class="health-name">Redis Cache</span>
+                        </div>
+                    </div>
+                    <div class="health-item" id="health-ollama">
+                        <div class="health-indicator offline"></div>
+                        <div class="health-info">
+                            <span class="health-name">Ollama Engine</span>
+                        </div>
+                    </div>
+                    <div class="health-item" id="health-openai">
+                        <div class="health-indicator offline"></div>
+                        <div class="health-info">
+                            <span class="health-name">OpenAI API</span>
+                        </div>
+                    </div>
+                    <div class="health-item" id="health-router">
+                        <div class="health-indicator offline"></div>
+                        <div class="health-info">
+                            <span class="health-name">Semantic Router</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── Main Content Wrapper ─────────────────────────────── -->
+        <div class="main-wrapper">
+            
+            <!-- ── Top Header ───────────────────────────────────────── -->
+            <header class="topbar">
+                <div class="breadcrumbs">
+                    <span class="crumb">Dashboard</span>
+                    <span class="crumb-separator">/</span>
+                    <span class="crumb active">Overview</span>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="status-pill" id="system-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Connecting...</span>
+                    </div>
+                    <span class="version-badge" id="version-badge">v1.0.0</span>
+                </div>
+            </header>
+
+            <!-- ── Main Dashboard Content ───────────────────────────── -->
+            <main class="content">
+
+                <!-- ── Metrics Row ────────────────────────────────────── -->
+                <section class="metrics-row" id="metrics-section">
+                    <div class="metric-card" id="metric-total">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-body">
+                            <span class="metric-value" id="total-queries">0</span>
+                            <span class="metric-label">Total Queries</span>
+                        </div>
+                    </div>
+                    <div class="metric-card" id="metric-cache">
+                        <div class="metric-icon">⚡</div>
+                        <div class="metric-body">
+                            <span class="metric-value" id="cache-hit-rate">0%</span>
+                            <span class="metric-label">Cache Hit Rate</span>
+                        </div>
+                    </div>
+                    <div class="metric-card" id="metric-latency">
+                        <div class="metric-icon">🕐</div>
+                        <div class="metric-body">
+                            <span class="metric-value" id="avg-latency">0ms</span>
+                            <span class="metric-label">Avg Latency</span>
+                        </div>
+                    </div>
+                    <div class="metric-card" id="metric-savings">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-body">
+                            <span class="metric-value" id="cost-savings">$0.00</span>
+                            <span class="metric-label">Cloud Cost Saved</span>
+                            <span class="metric-detail" id="tokens-saved">0 tokens</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── Route Distribution ─────────────────────────────── -->
+                <section class="card-panel" id="route-distribution">
+                    <div class="card-header">
+                        <h2>Traffic Routing Distribution</h2>
+                    </div>
+                    <div class="route-bars">
+                        <div class="route-bar-group">
+                            <div class="route-bar-header">
+                                <div class="route-title"><span class="route-dot cache"></span> Cache Hits</div>
+                                <span class="route-count" id="cache-count">0</span>
+                            </div>
+                            <div class="route-bar-track">
+                                <div class="route-bar-fill cache" id="cache-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="route-bar-group">
+                            <div class="route-bar-header">
+                                <div class="route-title"><span class="route-dot local"></span> Local Processing (Ollama)</div>
+                                <span class="route-count" id="local-count">0</span>
+                            </div>
+                            <div class="route-bar-track">
+                                <div class="route-bar-fill local" id="local-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="route-bar-group">
+                            <div class="route-bar-header">
+                                <div class="route-title"><span class="route-dot cloud"></span> Cloud Fallback (OpenAI)</div>
+                                <span class="route-count" id="cloud-count">0</span>
+                            </div>
+                            <div class="route-bar-track">
+                                <div class="route-bar-fill cloud" id="cloud-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── Two-Column: Console + Log ──────────────────────── -->
+                <section class="grid-2col">
+
+                    <!-- Query Console -->
+                    <div class="card-panel console-card" id="query-console">
+                        <div class="card-header">
+                            <h2>Query Playground</h2>
+                            <p class="subtitle">Test semantic routing instantly.</p>
+                        </div>
+                        
+                        <div class="console-input-wrap">
+                            <textarea
+                                id="prompt-input"
+                                placeholder="Enter your prompt... (Ctrl+Enter to send)"
+                                rows="4"
+                            ></textarea>
+                            <div class="console-actions">
+                                <button id="send-btn" type="button" class="btn-primary">
+                                    <span class="btn-text">Submit Query</span>
+                                    <span class="btn-loader" hidden></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Response Area -->
+                        <div class="response-area" id="response-area" hidden>
+                            <div class="response-header">
+                                <div class="route-badge" id="route-badge">ROUTE</div>
+                                <div class="response-meta">
+                                    <span class="meta-item"><span class="meta-label">Model:</span> <span id="resp-model">—</span></span>
+                                    <span class="meta-item"><span class="meta-label">Latency:</span> <span id="resp-latency">—</span></span>
+                                    <span class="meta-item"><span class="meta-label">Confidence:</span> <span id="resp-confidence">—</span></span>
+                                </div>
+                            </div>
+                            <div class="response-body" id="response-body"></div>
+                        </div>
+                    </div>
+
+                    <!-- Request Log -->
+                    <div class="card-panel log-card" id="request-log">
+                        <div class="card-header flex-between">
+                            <h2>Activity Log</h2>
+                            <button id="clear-log-btn" class="btn-secondary" type="button">Clear Logs</button>
+                        </div>
+                        <div class="log-entries" id="log-entries">
+                            <div class="log-empty">No activity recorded yet.</div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
